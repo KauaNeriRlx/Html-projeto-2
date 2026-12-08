@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      background: white;
+      color: black;
+      text-align: center;
+      font-family: Helvetica;
+    }
+    button {
+      background: red;
+      color: white;
+      padding: 25px 50px;
+      font-size: 30px;
+      border-radius: 15px;
+      border: none;
+      cursor: pointer;
+    }
+    #jogo {
+      width: 300px;
+      height: 300px;
+      background: lightblue;
+      margin: 20px auto;
+      display: none;
+      border: 2px solid black;
+      position: relative;
+    }
+    #alvo {
+      background: blue;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+    }
+    .botao2 {
+      background: red;
+      border-radius: 15px;
+    }
+  </style>
+<body>
+
+  <div style="background: yellow; padding: 25px -5px; margin: -10px -10px -10px;">
+  <h2 style="background: yellow; padding: 15px 10px; margin: -10px -10px -25px;">🦆Quack</h2>
+  <h1 style="margin: 5; color: black;">SeiLa app</h1>
+  </div>
+  <h2>Desenvolvido por Kaua</h2>
+  <p>Clica nos botoes e se divirta</p>
+  <p>Tente fazer 100 pontos no jogo SEILA
+  se gosta de desafios👀 </p>
+
+  <button onclick="alert('Se voce viu, deu certo, aeeee')">Clica aqui</button>
+  <br><br>
+  <button class="botao2" onclick="alert('Esse é o primeiro projeto que estou fazendo sozinho, ele nasceu em 04/12 e tem 1 jogo para voce aproveitar ou testar, feito por Kaua')">Sobre o app</button>
+  <br><br>
+  <button onclick="comecarJogo()">JOGAR</button>
+  <br>
+  <p>Tempo: <span id="tempo">1 min</span></p>
+
+  <div id="jogo">
+    <p id="placar">Pontos: 0</p>
+    <button id="alvo" onclick="pegou()">SEILA</button>
+  </div>
+
+  <script>
+    let pontos = 0;
+    let jogoAtivo = false;
+    let tempo = 60;
+    let cronometro;
+
+    function comecarJogo() {
+      pontos = 0;
+      tempo = 60;
+      jogoAtivo = true;
+
+      document.getElementById("jogo").style.display = "block";
+      document.getElementById("placar").innerText = "Pontos: 0";
+      document.getElementById("tempo").innerText = tempo;
+      document.getElementById("alvo").style.pointerEvents = "auto";
+
+      moverAlvo();
+
+      clearInterval(cronometro);
+      cronometro = setInterval(() => {
+        tempo--;
+        document.getElementById("tempo").innerText = tempo;
+
+        if (tempo <= 0) {
+          clearInterval(cronometro);
+          jogoAtivo = false;
+          document.getElementById("alvo").style.pointerEvents = "none";
+          alert("Acabou o tempo! Pontos: " + pontos);
+        }
+      }, 1000);
+    }
+
+    function moverAlvo() {
+      let alvo = document.getElementById("alvo");
+      let x = Math.floor(Math.random() * 210);
+      let y = Math.floor(Math.random() * 210) + 40;
+      alvo.style.position = "absolute";
+      alvo.style.left = x + "px";
+      alvo.style.top = y + "px";
+    }
+
+    function pegou() {
+      if (!jogoAtivo) return;
+      pontos++;
+      document.getElementById("placar").innerText = "Pontos: " + pontos;
+      moverAlvo();
+      
+      if (pontos == 50) {
+        alert("TU PEGOU O SEILA 50 VEZES ANTES DO TEMPO ACABAR, PARABENS");
+      }
+      if (pontos == 100) { alert("Voce pegou   o SEILA 100 vezes, que agilidade")
+      }
+      if (pontos ==150) { alert("Mano, ta de hack? 150 meu")
+      }
+    }
+  </script>
+
+</body>
+  </html>
